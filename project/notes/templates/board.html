@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<section><h1>My notes</h1><a class="btn" href="/new/">＋ New note</a></section>
+<form class="search"><input type="search" aria-label="Search notes" name="q" placeholder="Search titles and notes" value="{{ request.GET.q }}"><button>Search</button>
+{% if request.GET.q %}<a href="/">Clear</a>{% endif %}</form>
+<div class="grid">
+{% for note in object_list %}
+<a class="card {% if note.done %}done{% endif %}" href="{% url 'edit' note.pk %}">
+<small>{% if note.done %}✓ DONE{% else %}○ OPEN{% endif %}</small>
+<h2>{{ note.title }}</h2>{{ note.content|linebreaksbr }}</a>
+{% empty %}
+<p>{% if request.GET.q %}No matching notes. Try a shorter search.{% else %}Your board is empty. Choose New note to add your first task.{% endif %}</p>
+{% endfor %}</div>
+{% endblock %}

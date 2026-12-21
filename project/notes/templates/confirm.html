@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block main %}
+<form class="panel" method="post">{% csrf_token %}<h1>Delete “{{ object }}”?</h1>
+<p>This permanently removes the note.</p>
+<section><button>Delete note</button><a href="{% url 'edit' object.pk %}">Cancel</a></section></form>
+{% endblock %}
